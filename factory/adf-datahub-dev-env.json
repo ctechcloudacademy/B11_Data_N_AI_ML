@@ -1,0 +1,16 @@
+{
+	"name": "adf-datahub-dev-env",
+	"properties": {
+		"trustModeClaimForMi": {
+			"value": "Disabled",
+			"editable": true,
+			"isExplicitlySet": false
+		}
+	},
+	"location": "centralindia",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "b75296d5-3449-4bb1-93b3-5339a78fb18b",
+		"tenantId": "200f2cca-84e8-44e3-973d-76310895ffad"
+	}
+}
