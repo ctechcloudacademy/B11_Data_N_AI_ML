@@ -1,0 +1,24 @@
+{
+	"$schema": "https://schema.management.azure.com/schemas/2015-01-01/deploymentParameters.json#",
+	"contentVersion": "1.0.0.0",
+	"parameters": {
+		"factoryName": {
+			"value": "adf-datahub-dev-env"
+		},
+		"ls_OnPrem_SqlServer_connectionString": {
+			"value": "integrated security=True;Data Source=DESKTOP-P24AOKF\\SQLEXPRESS01;Initial Catalog=B11_DE_AI_ML"
+		},
+		"ls_OnPrem_SqlServer_password": {
+			"value": ""
+		},
+		"ls_adlsGen2_accountKey": {
+			"value": ""
+		},
+		"ls_OnPrem_SqlServer_properties_typeProperties_userName": {
+			"value": "DESKTOP-P24AOKF\\ChandanS"
+		},
+		"ls_adlsGen2_properties_typeProperties_url": {
+			"value": "https://sadevdw.dfs.core.windows.net/"
+		}
+	}
+}
