@@ -1,0 +1,36 @@
+{
+	"name": "pl_appendVariable",
+	"properties": {
+		"activities": [
+			{
+				"name": "Append variable1",
+				"type": "AppendVariable",
+				"dependsOn": [],
+				"userProperties": [],
+				"typeProperties": {
+					"variableName": "list_NewFile",
+					"value": {
+						"value": "@pipeline().parameters.FileName",
+						"type": "Expression"
+					}
+				}
+			}
+		],
+		"parameters": {
+			"FileName": {
+				"type": "string",
+				"defaultValue": "Sales_India.csv"
+			}
+		},
+		"variables": {
+			"ListOfFiles": {
+				"type": "String",
+				"defaultValue": "['SalesUK.csv','Sales_USA.csv']"
+			},
+			"list_NewFile": {
+				"type": "Array"
+			}
+		},
+		"annotations": []
+	}
+}
