@@ -1,5 +1,5 @@
 {
-	"name": "pl_delete_Act",
+	"name": "pl_child",
 	"properties": {
 		"activities": [
 			{
@@ -24,7 +24,7 @@
 						"referenceName": "Binary1",
 						"type": "DatasetReference",
 						"parameters": {
-							"FileName": "Emp_India.csv"
+							"FileName": "Dept.csv"
 						}
 					},
 					"logStorageSettings": {
