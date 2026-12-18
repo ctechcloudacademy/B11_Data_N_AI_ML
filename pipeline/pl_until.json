@@ -97,11 +97,8 @@
 										},
 										"userProperties": [],
 										"typeProperties": {
-											"variableName": "time",
-											"value": {
-												"value": "@utcNow()",
-												"type": "Expression"
-											}
+											"variableName": "Status",
+											"value": "True"
 										}
 									}
 								]
