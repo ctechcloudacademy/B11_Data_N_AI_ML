@@ -55,7 +55,7 @@
 					"scripts": [
 						{
 							"type": "Query",
-							"text": "insert into STUDENTS_B11  values (1,'Lakshmi','F');\r\ninsert into STUDENTS_B11  values (2,'Harshit','F');\r\ninsert into STUDENTS_B11  values (3,'Hamsa','F');"
+							"text": "insert into STUDENTS_B11  values (1,'Lakshmi','F');\r\ninsert into STUDENTS_B11  values (2,'Ishika','F');\r\ninsert into STUDENTS_B11  values (3,'hamsa','F');"
 						}
 					],
 					"scriptBlockExecutionTimeout": "02:00:00"
