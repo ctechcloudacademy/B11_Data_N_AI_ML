@@ -6,7 +6,7 @@
 			"sources": [
 				{
 					"dataset": {
-						"referenceName": "ds_source",
+						"referenceName": "ds_source_dynamic",
 						"type": "DatasetReference"
 					},
 					"name": "source1"
@@ -16,8 +16,9 @@
 			"transformations": [],
 			"scriptLines": [
 				"source(output(",
-				"          DeptID as string,",
-				"          DeptName as string",
+				"          CourseID as string,",
+				"          CourseName as string,",
+				"          StudentID as string",
 				"     ),",
 				"     allowSchemaDrift: true,",
 				"     validateSchema: false,",
