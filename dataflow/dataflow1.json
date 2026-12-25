@@ -6,23 +6,57 @@
 			"sources": [
 				{
 					"dataset": {
-						"referenceName": "ds_source_dynamic",
+						"referenceName": "ds_empDept",
 						"type": "DatasetReference"
 					},
 					"name": "source1"
 				}
 			],
-			"sinks": [],
-			"transformations": [],
+			"sinks": [
+				{
+					"dataset": {
+						"referenceName": "ds_sink_df",
+						"type": "DatasetReference"
+					},
+					"name": "sink1"
+				}
+			],
+			"transformations": [
+				{
+					"name": "derivedColumn1"
+				},
+				{
+					"name": "select1"
+				}
+			],
 			"scriptLines": [
 				"source(output(",
-				"          CourseID as string,",
-				"          CourseName as string,",
-				"          StudentID as string",
+				"          EmpID as integer,",
+				"          EmpName as string,",
+				"          Gender as string,",
+				"          DOJ as string,",
+				"          DeptID as string",
 				"     ),",
 				"     allowSchemaDrift: true,",
 				"     validateSchema: false,",
-				"     ignoreNoFilesFound: false) ~> source1"
+				"     ignoreNoFilesFound: false) ~> source1",
+				"source1 derive(AddDays = addDays(toDate(DOJ,'dd/MM/yyyy'),15)) ~> derivedColumn1",
+				"derivedColumn1 select(mapColumn(",
+				"          EMPLOYEE_ID = EmpID,",
+				"          EMP_NAME = EmpName,",
+				"          DEPT_ID = DeptID,",
+				"          DATEOFJOINING = AddDays",
+				"     ),",
+				"     partitionBy('hash', 1),",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true) ~> select1",
+				"select1 sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     umask: 0022,",
+				"     preCommands: [],",
+				"     postCommands: [],",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true) ~> sink1"
 			]
 		}
 	}
